@@ -1,0 +1,56 @@
+﻿@model List<Task12.Models.Appointment>
+@{
+    ViewData["Title"] = "All Appointments";
+}
+
+<link rel="stylesheet" href="~/css/Doctors.css" />
+
+<header class="hs-header">
+    <div class="hs-logo">
+        <i class="bi bi-heart-pulse-fill"></i>
+        <span>HospitalSystem</span>
+    </div>
+    <div class="hs-nav">
+        <a asp-controller="Doctors" asp-action="Index">📅 Book Appointment</a>
+        <a asp-controller="Appointments" asp-action="Index">📋 All Appointments</a>
+    </div>
+</header>
+
+<section class="hs-hero">
+    <div class="hs-overlay">
+        <h1 class="hs-title">All Appointments</h1>
+
+        @if (Model.Count == 0)
+        {
+            <p class="hs-empty">No appointments booked yet.</p>
+        }
+        else
+        {
+            <table class="hs-table">
+                <thead>
+                    <tr>
+                        <th>Patient Name</th>
+                        <th>Doctor</th>
+                        <th>Date</th>
+                        <th>Time</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var appt in Model)
+                    {
+                        <tr>
+                            <td>@appt.PatientName</td>
+                            <td>@appt.Doctor?.Name</td>
+                            <td>@appt.Date.ToString("dd MMM yyyy")</td>
+                            <td>@appt.Time</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        }
+    </div>
+</section>
+
+<footer class="hs-footer">
+    © 2026 - HospitalSystem - <a href="#">Privacy Policy</a>
+</footer>
