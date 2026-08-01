@@ -1,0 +1,67 @@
+﻿@model Appointment
+
+
+<h2>
+    Book Appointment
+</h2>
+
+
+<form method="post">
+
+
+    <input type="hidden"
+           name="DoctorId"
+           value="@ViewBag.DoctorId" />
+
+
+
+    <input class="form-control"
+           name="PatientName"
+           placeholder="Patient Name" />
+
+
+
+    <input class="form-control mt-3"
+           type="date"
+           name="Date" />
+
+
+
+    <select class="form-control mt-3"
+            name="Time">
+
+
+        <option>
+            09:00 AM
+        </option>
+
+        <option>
+            09:30 AM
+        </option>
+
+
+        <option>
+            10:00 AM
+        </option>
+
+
+        <option>
+            10:30 AM
+        </option>
+
+
+        <option>
+            04:30 PM
+        </option>
+
+
+    </select>
+
+
+
+    <button class="btn btn-primary mt-3">
+        Book
+    </button>
+
+
+</form>

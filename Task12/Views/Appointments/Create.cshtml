@@ -1,0 +1,49 @@
+﻿@model Task12.Models.Appointment
+@{
+    ViewData["Title"] = "Make Appointment";
+    var doctor = ViewBag.Doctor as Task12.Models.Doctor;
+}
+
+<link rel="stylesheet" href="~/css/doctors.css" />
+
+<header class="hs-header">
+    <div class="hs-logo">
+        <i class="bi bi-heart-pulse-fill"></i>
+        <span>HospitalSystem</span>
+    </div>
+    <div class="hs-nav">
+        <a asp-controller="Doctors" asp-action="Index">📅 Book Appointment</a>
+        <a asp-controller="Appointments" asp-action="Index">📋 All Appointments</a>
+    </div>
+</header>
+
+<section class="hs-hero hs-hero-center">
+    <div class="hs-form-card">
+        <h2 class="hs-form-title">Make Appointment with Doctor @doctor?.Name</h2>
+
+        <form method="post" asp-action="Create">
+            <input type="hidden" name="doctorId" value="@doctor?.Id" />
+
+            <div class="hs-form-group">
+                <label>Patient Name</label>
+                <input type="text" name="patientName" class="hs-form-input" required />
+            </div>
+
+            <div class="hs-form-group">
+                <label>Appointment Date</label>
+                <input type="date" name="date" class="hs-form-input" required />
+            </div>
+
+            <div class="hs-form-group">
+                <label>Appointment Time</label>
+                <input type="time" name="time" class="hs-form-input" required />
+            </div>
+
+            <button type="submit" class="hs-btn hs-btn-success">Save Appointment</button>
+        </form>
+    </div>
+</section>
+
+<footer class="hs-footer">
+    © 2026 - HospitalSystem - <a href="#">Privacy Policy</a>
+</footer>

@@ -1,0 +1,88 @@
+﻿@model List<Task12.Models.Doctor>
+@{
+    ViewData["Title"] = "Our Doctors";
+    int currentPage = ViewBag.CurrentPage ?? 1;
+    int totalPages = ViewBag.TotalPages ?? 1;
+}
+
+<link rel="stylesheet" href="~/css/doctors.css" />
+
+<header class="hs-header">
+    <div class="hs-logo">
+        <i class="bi bi-heart-pulse-fill"></i>
+        <span>HospitalSystem</span>
+    </div>
+    <div class="hs-nav">
+        <a asp-controller="Appointments" asp-action="Create">📅 Book Appointment</a>
+        <a asp-controller="Appointments" asp-action="Index">📋 All Appointments</a>
+    </div>
+</header>
+
+<section class="hs-hero">
+    <div class="hs-overlay">
+        <h1 class="hs-title">Our Doctors</h1>
+
+        <form method="get" asp-action="Index" class="hs-filter-bar">
+            <input type="text" name="name" value="@ViewBag.SearchName"
+                   class="hs-input" placeholder="Search by name" />
+            <input type="text" name="specialization" value="@ViewBag.SearchSpecialization"
+                   class="hs-input" placeholder="Search by specialization" />
+            <button type="submit" class="hs-btn hs-btn-primary">Filter</button>
+            <a asp-action="Index" class="hs-btn hs-btn-secondary">Reset</a>
+        </form>
+
+        <div class="hs-cards">
+            @if (Model.Count == 0)
+            {
+                <p class="hs-empty">No doctors match your search.</p>
+            }
+            else
+            {
+                @foreach (var doctor in Model)
+                {
+                    <div class="hs-card">
+                        <img src="/images/@doctor.Image" alt="@doctor.Name" class="hs-card-img" />
+                        <div class="hs-card-body">
+                            <h3>@doctor.Name</h3>
+                            <p>@doctor.Specialization</p>
+                            <a asp-controller="Appointments" asp-action="Create"
+                               asp-route-doctorId="@doctor.Id" class="hs-btn hs-btn-primary hs-btn-block">
+                                Make Appointment
+                            </a>
+                        </div>
+                    </div>
+                }
+            }
+        </div>
+
+        @if (totalPages > 1)
+        {
+            <div class="hs-pagination">
+                <a asp-action="Index"
+                   asp-route-page="@(currentPage - 1)"
+                   asp-route-name="@ViewBag.SearchName"
+                   asp-route-specialization="@ViewBag.SearchSpecialization"
+                   class="hs-page-link @(currentPage == 1 ? "disabled" : "")">Previous</a>
+
+                @for (int i = 1; i <= totalPages; i++)
+                {
+                    <a asp-action="Index"
+                       asp-route-page="@i"
+                       asp-route-name="@ViewBag.SearchName"
+                       asp-route-specialization="@ViewBag.SearchSpecialization"
+                       class="hs-page-link @(i == currentPage ? "active" : "")">@i</a>
+                }
+
+                <a asp-action="Index"
+                   asp-route-page="@(currentPage + 1)"
+                   asp-route-name="@ViewBag.SearchName"
+                   asp-route-specialization="@ViewBag.SearchSpecialization"
+                   class="hs-page-link @(currentPage == totalPages ? "disabled" : "")">Next</a>
+            </div>
+        }
+    </div>
+</section>
+
+<footer class="hs-footer">
+    © 2026 - HospitalSystem - <a href="#">Privacy Policy</a>
+</footer>
